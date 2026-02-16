@@ -11,7 +11,7 @@ RP = [0 0 0]
 <img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/6b46afc6-2fcf-4595-9fb3-bbaaf8214fc9" />
 
 
-El robot es un manipulador plano compuesto por tres eslabones conectados en serie y cada eslabón está unido mediante una junta rotacional, lo que permite al robot moverse dentro del plano XY. Debido a esta configuración, el efector final solo puede desplazarse en dos dimensiones y únicamente puede rotar alrededor del eje Z.
+El robot es un manipulador plano compuesto por tres eslabones conectados en serie y cada eslabón está unido mediante una junta rotacional, lo que permite al robot moverse dentro del plano XY, debido a esta configuración, el efector final solo puede desplazarse en dos dimensiones y únicamente puede rotar alrededor del eje Z.
 
 
 ---
@@ -26,7 +26,9 @@ Esta salida representa el vector de coordenadas generalizadas del robot. Cada un
 
 
 * Velocidades generalizadas  
-(d/dt th1(t), d/dt th2(t), d/dt th3(t))
+/  d          d          d        \
+| -- th1(t), -- th2(t), -- th3(t) |
+\ dt         dt         dt        /
 
 Este resultado corresponde al vector de velocidades articulares, obtenido al derivar las coordenadas generalizadas con respecto al tiempo. Cada término representa la velocidad angular de una junta. Estas velocidades describen qué tan rápido se mueve cada articulación y son las variables de entrada del Jacobiano para calcular la velocidad del efector final.
 
