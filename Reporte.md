@@ -87,6 +87,7 @@ La velocidad angular obtenida es:
  θ̇₁ + θ̇₂ + θ̇₃]
 
 Este resultado muestra que el efector final únicamente posee velocidad angular alrededor del eje Z. No existe rotación en los ejes X ni Y, lo cual es consistente con la configuración plana del robot. La velocidad angular total es la suma de las velocidades de las tres juntas.
+
 ---
 *  Interpretación global del resultado
 
