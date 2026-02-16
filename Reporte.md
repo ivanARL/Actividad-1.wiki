@@ -28,11 +28,7 @@ Esta salida representa el vector de coordenadas generalizadas del robot. Cada un
 * Velocidades generalizadas 
 
  
-/ d          d          d        \
-
-| -- th1(t), -- th2(t), -- th3(t) |
-
-\ dt         dt         dt        /
+(d/dt th1(t), d/dt th2(t), d/dt th3(t))
 
 Este resultado corresponde al vector de velocidades articulares, obtenido al derivar las coordenadas generalizadas con respecto al tiempo. Cada término representa la velocidad angular de una junta y estas velocidades describen qué tan rápido se mueve cada articulación y son las variables de entrada del Jacobiano para calcular la velocidad del efector final.
 
