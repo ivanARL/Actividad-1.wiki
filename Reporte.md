@@ -1,6 +1,6 @@
 ## Descripción del robot
 
-El robot analizado es un manipulador plano de tres grados de libertad rotacionales y la configuración del robot se define mediante el vector:
+Este proyecto presenta el análisis cinemático de un manipulador plano con tres articulaciones rotacionales y el objetivo principal es obtener la velocidad lineal y angular del efector final a partir de las velocidades articulares, utilizando matrices de transformación homogénea y el Jacobiano, la configuración del robot se define mediante el vector:
 
 RP = [0 0 0]
 
@@ -25,9 +25,13 @@ Esta salida representa el vector de coordenadas generalizadas del robot. Cada un
 ---
 
 
-* Velocidades generalizadas  
-/  d          d          d        \
+* Velocidades generalizadas 
+
+ 
+/ d          d          d        \
+
 | -- th1(t), -- th2(t), -- th3(t) |
+
 \ dt         dt         dt        /
 
 Este resultado corresponde al vector de velocidades articulares, obtenido al derivar las coordenadas generalizadas con respecto al tiempo. Cada término representa la velocidad angular de una junta. Estas velocidades describen qué tan rápido se mueve cada articulación y son las variables de entrada del Jacobiano para calcular la velocidad del efector final.
