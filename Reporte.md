@@ -15,9 +15,7 @@ El robot es un manipulador plano compuesto por tres eslabones conectados en seri
 
 
 
-## Coordenadas generalizadas
-
-Salida de MATLAB:
+## Salida de MATLAB:
 
 Coordenadas generalizadas  
 (th1(t), th2(t), th3(t))
@@ -26,7 +24,7 @@ Esta salida representa el vector de coordenadas generalizadas del robot. Cada un
 
 ---
 
-# Velocidades generalizadas
+### Velocidades generalizadas
 
 Salida de MATLAB:
 
@@ -37,7 +35,7 @@ Este resultado corresponde al vector de velocidades articulares, obtenido al der
 
 ---
 
-# Matrices de transformación
+ Matrices de transformación
 
 Durante la ejecución del código, MATLAB muestra las matrices de transformación homogénea para cada junta. Estas matrices describen tanto la rotación como la traslación de cada eslabón respecto al anterior.
 
