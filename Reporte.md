@@ -13,11 +13,7 @@ RP = [0 0 0]
 
 El robot es un manipulador plano compuesto por tres eslabones conectados en serie y cada eslabón está unido mediante una junta rotacional, lo que permite al robot moverse dentro del plano XY. Debido a esta configuración, el efector final solo puede desplazarse en dos dimensiones y únicamente puede rotar alrededor del eje Z.
 
-# Resultados obtenidos
 
-En esta sección se analizan los resultados generados por la ejecución del código simbólico en MATLAB. Cada salida mostrada en la terminal corresponde a una etapa específica del proceso de modelado cinemático del robot y permite comprender cómo se obtiene la velocidad lineal y angular del efector final a partir de las variables articulares.
-
----
 
 ## Coordenadas generalizadas
 
@@ -30,7 +26,7 @@ Esta salida representa el vector de coordenadas generalizadas del robot. Cada un
 
 ---
 
-## Velocidades generalizadas
+# Velocidades generalizadas
 
 Salida de MATLAB:
 
@@ -41,7 +37,7 @@ Este resultado corresponde al vector de velocidades articulares, obtenido al der
 
 ---
 
-## Matrices de transformación
+# Matrices de transformación
 
 Durante la ejecución del código, MATLAB muestra las matrices de transformación homogénea para cada junta. Estas matrices describen tanto la rotación como la traslación de cada eslabón respecto al anterior.
 
@@ -53,7 +49,7 @@ De manera similar, al calcular T3, se observa que el ángulo del efector final e
 
 ---
 
-## Jacobiano lineal obtenido de forma diferencial
+# Jacobiano lineal obtenido de forma diferencial
 
 El Jacobiano lineal se obtiene derivando la posición del efector final respecto a cada una de las coordenadas articulares. Este proceso determina cómo afecta cada junta al movimiento del efector final.
 
@@ -65,13 +61,13 @@ La tercera columna contiene únicamente términos del eslabón 3, lo cual reflej
 
 ---
 
-## Jacobiano lineal obtenido de forma analítica
+# Jacobiano lineal obtenido de forma analítica
 
 El Jacobiano obtenido de forma analítica coincide exactamente con el Jacobiano obtenido de forma diferencial. Esta coincidencia representa una verificación importante del modelo, ya que demuestra que tanto el método basado en derivadas parciales como el método geométrico producen el mismo resultado. Esto confirma que el modelo cinemático del robot es correcto.
 
 ---
 
-## Jacobiano angular obtenido de forma analítica
+# Jacobiano angular obtenido de forma analítica
 
 El Jacobiano angular obtenido es:
 
@@ -91,7 +87,7 @@ Desde el punto de vista físico, cada junta genera una velocidad tangencial en e
 
 ---
 
-## Velocidad angular obtenida mediante el Jacobiano
+# Velocidad angular obtenida mediante el Jacobiano
 
 La velocidad angular obtenida es:
 
@@ -103,7 +99,7 @@ Este resultado muestra que el efector final únicamente posee velocidad angular 
 
 ---
 
-## Interpretación global del resultado
+# Interpretación global del resultado
 
 Los resultados muestran que el robot solo puede moverse en el plano XY, ya que todas sus juntas son rotacionales y están alineadas con el eje Z. Por esta razón, la velocidad lineal del efector final no tiene componente en Z. Asimismo, la velocidad angular solo existe alrededor del eje Z.
 
