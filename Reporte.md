@@ -4,6 +4,7 @@ El robot analizado es un manipulador plano de tres grados de libertad rotacional
 
 RP = [0 0 0]
 
+---
 
 ## Tipo de robot
 
