@@ -93,7 +93,6 @@ Este resultado muestra que el efector final únicamente posee velocidad angular 
 
 Los resultados muestran que el robot solo puede moverse en el plano XY, ya que todas sus juntas son rotacionales y están alineadas con el eje Z, por esta razón, la velocidad lineal del efector final no tiene componente en Z, asimismo, la velocidad angular solo existe alrededor del eje Z.
 
-El comportamiento observado coincide con el modelo teórico de un robot plano tipo RRR. La velocidad lineal resulta de la suma de las contribuciones de cada junta, mientras que la velocidad angular es la suma directa de las velocidades articulares
 
 
 ---
