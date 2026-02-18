@@ -75,7 +75,7 @@ Este resultado indica que todas las juntas del robot contribuyen únicamente con
 ---
 *  Velocidad lineal obtenida mediante el Jacobiano
 
- El resultado muestra que la velocidad lineal es una combinación de las longitudes de los eslabones, las funciones trigonométricas de los ángulos y las velocidades articulares y desde el punto de vista físico, cada junta genera una velocidad tangencial en el efector final y estas contribuciones se suman para producir la velocidad total, si se mueve únicamente la primera junta, todo el robot se desplaza, en cambio, si solo se mueve la tercera junta, el movimiento se limita a la punta del robot.
+El resultado muestra que la velocidad lineal es una combinación de las longitudes de los eslabones, las funciones trigonométricas de los ángulos y las velocidades articulares y desde el punto de vista físico, cada junta genera una velocidad tangencial en el efector final y estas contribuciones se suman para producir la velocidad total, si se mueve únicamente la primera junta, todo el robot se desplaza, en cambio, si solo se mueve la tercera junta, el movimiento se limita a la punta del robot.
 
 ---
 * Velocidad angular obtenida mediante el Jacobiano
@@ -86,7 +86,7 @@ La velocidad angular obtenida es:
  0  
  θ̇₁ + θ̇₂ + θ̇₃]
 
-Este resultado muestra que el efector final únicamente posee velocidad angular alrededor del eje Z. No existe rotación en los ejes X ni Y, lo cual es consistente con la configuración plana del robot y la velocidad angular total es la suma de las velocidades de las tres juntas.
+Muestra que el efector final únicamente posee velocidad angular alrededor del eje Z y no existe rotación en los ejes X ni Y, lo cual es consistente con la configuración plana del robot y la velocidad angular total es la suma de las velocidades de las tres juntas.
 
 ---
 *  Interpretación global del resultado
@@ -96,6 +96,56 @@ Los resultados muestran que el robot solo puede moverse en el plano XY, ya que t
 
 
 ---
+
+---
+* SECCIÓN 1 – Declaración de variables simbólicas
+
+Se definen las variables articulares dependientes del tiempo, el tiempo y las longitudes de los eslabones. Esto permite trabajar con expresiones simbólicas del movimiento del robot.
+
+```matlab
+
+syms th1(t) th2(t) th3(t) t l1 l2 l3
+```
+---
+
+* SECCIÓN 2 – Configuración del robot
+
+Se define el tipo de cada articulación y El valor 0 representa una junta rotacional y 1 una prismática.
+
+
+```matlab
+
+RP=[0 0 0];
+```
+---
+
+* SECCIÓN 3 – Coordenadas generalizadas
+
+Se crea el vector de coordenadas articulares, que representa la configuración del robot.
+
+```matlab
+
+Q= [th1, th2, th3];
+disp('Coordenadas generalizadas');
+pretty (Q);
+```
+---
+
+
+
+* SECCIÓN 4 – Velocidades generalizadas
+
+Se calculan las velocidades articulares derivando las coordenadas respecto al tiempo.
+```matlab
+
+Qp= diff(Q, t);
+disp('Velocidades generalizadas');
+pretty (Qp);
+
+```
+---
+
+
 
 
 <img width="754" height="885" alt="image" src="https://github.com/user-attachments/assets/7a3434ee-6fde-455c-84ef-98fa6ab8cb15" />
