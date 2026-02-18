@@ -146,6 +146,174 @@ pretty (Qp);
 ---
 
 
+* SECCIÓN 5 – Grados de libertad
+
+Se obtiene el número de grados de libertad a partir del número de articulaciones.
+
+```matlab
+
+GDL= size(RP,2);
+GDL_str= num2str(GDL);
+
+```
+---
+
+
+
+* SECCIÓN 6 – Definición geométrica de las juntas
+
+Se define la posición y rotación de cada junta respecto a la anterior.
+```matlab
+
+% Junta 1
+P(:,:,1)= [l1*cos(th1); l1*sin(th1);0];
+R(:,:,1)= [cos(th1) -sin(th1)  0;
+           sin(th1)  cos(th1)  0;
+           0         0         1];
+
+% Junta 2
+P(:,:,2)= [l2*cos(th2); l2*sin(th2);0];
+R(:,:,2)= [cos(th2) -sin(th2)  0;
+           sin(th2)  cos(th2)  0;
+           0         0         1];
+
+% Junta 3
+P(:,:,3)= [l3*cos(th3); l3*sin(th3);0];
+R(:,:,3)= [cos(th3) -sin(th3)  0;
+           sin(th3)  cos(th3)  0;
+           0         0         1];
+
+```
+---
+
+
+* SECCIÓN 7 – Inicialización de matrices
+
+Se crean las matrices de transformación y estructuras necesarias para la cinemática.
+```matlab
+
+Vector_Zeros= zeros(1, 3);
+
+A(:,:,GDL)=simplify([R(:,:,GDL) P(:,:,GDL); Vector_Zeros 1]);
+T(:,:,GDL)=simplify([R(:,:,GDL) P(:,:,GDL); Vector_Zeros 1]);
+
+PO(:,:,GDL)= P(:,:,GDL); 
+RO(:,:,GDL)= R(:,:,GDL); 
+RO_inv(:,:,GDL)= R(:,:,GDL);
+
+```
+---
+
+
+* SECCIÓN 8 – Cálculo de transformaciones
+
+Se calculan las matrices de transformación locales y globales para obtener la cinemática directa.
+
+```matlab
+
+for i = 1:GDL
+    i_str= num2str(i);
+
+    % Matriz local Ai
+    disp(strcat('Matriz de Transformación local A', i_str));
+    A(:,:,i)=simplify([R(:,:,i) P(:,:,i); Vector_Zeros 1]);
+    pretty (A(:,:,i));
+
+    % Matriz global Ti
+    try
+       T(:,:,i)= T(:,:,i-1)*A(:,:,i);
+    catch
+       T(:,:,i)= A(:,:,i);
+    end
+    disp(strcat('Matriz de Transformación global T', i_str));
+    T(:,:,i)= simplify(T(:,:,i));
+    pretty(T(:,:,i))
+
+    % Extracción de rotación y posición global
+    RO(:,:,i)= T(1:3,1:3,i);
+    RO_inv(:,:,i)= transpose(RO(:,:,i));
+    PO(:,:,i)= T(1:3,4,i);
+end
+
+```
+---
+
+SECCIÓN 9 – Jacobiano diferencial
+
+Se calcula el Jacobiano lineal mediante derivadas parciales de la posición del efector final.
+```matlab
+
+disp('Jacobiano lineal obtenido de forma diferencial');
+
+Jv11= functionalDerivative(PO(1,1,GDL), th1);
+Jv12= functionalDerivative(PO(1,1,GDL), th2);
+Jv13= functionalDerivative(PO(1,1,GDL), th3);
+
+Jv21= functionalDerivative(PO(2,1,GDL), th1);
+Jv22= functionalDerivative(PO(2,1,GDL), th2);
+Jv23= functionalDerivative(PO(2,1,GDL), th3);
+
+Jv31= functionalDerivative(PO(3,1,GDL), th1);
+Jv32= functionalDerivative(PO(3,1,GDL), th2);
+Jv33= functionalDerivative(PO(3,1,GDL), th3);
+
+jv_d=simplify([Jv11 Jv12 Jv13;
+               Jv21 Jv22 Jv23;
+               Jv31 Jv32 Jv33]);
+pretty(jv_d);
+
+
+```
+---
+
+
+* SECCIÓN 10 – Jacobiano analítico y velocidades del efector final
+
+En esta sección se calcula el Jacobiano de forma analítica utilizando relaciones geométricas del robot, primero se inicializan las matrices del Jacobiano lineal y angular, donde cada columna corresponde a una articulación y luego se recorre cada junta del robot para calcular su contribución al movimiento final, todas las articulaciones son rotacionales, por lo que para cada una se utiliza la relación clásica del Jacobiano: la velocidad lineal se obtiene como el producto cruz entre el eje de rotación de la junta anterior y el vector que va desde esa junta hasta el efector final, mientras que la velocidad angular corresponde directamente a ese mismo eje de rotación, después de calcular cada columna del Jacobiano, las expresiones simbólicas se simplifican para obtener una forma más compacta, finalmente, se multiplican las matrices del Jacobiano lineal y angular por el vector de velocidades articulares, obteniendo así la velocidad lineal y la velocidad angular del efector final y esta sección es fundamental porque establece la relación directa entre las velocidades de las articulaciones y el movimiento del extremo del robot
+```matlab
+
+Jv_a(:,GDL)=PO(:,:,GDL);
+Jw_a(:,GDL)=PO(:,:,GDL);
+
+for k= 1:GDL
+    if RP(k)==0 % Articulación rotacional
+        try
+            Jv_a(:,k)= cross(RO(:,3,k-1), PO(:,:,GDL)-PO(:,:,k-1));
+            Jw_a(:,k)= RO(:,3,k-1);
+        catch
+            Jv_a(:,k)= cross([0,0,1], PO(:,:,GDL));
+            Jw_a(:,k)=[0,0,1];
+        end
+        
+    elseif RP(k)==1 % Articulación prismática
+        try
+            Jv_a(:,k)= RO(:,3,k-1);
+        catch
+            Jv_a(:,k)=[0,0,1];
+        end
+        Jw_a(:,k)=[0,0,0];
+    end
+end    
+
+Jv_a= simplify (Jv_a);
+Jw_a= simplify (Jw_a);
+
+disp('Jacobiano lineal obtenido de forma analítica');
+pretty (Jv_a);
+
+disp('Jacobiano ángular obtenido de forma analítica');
+pretty (Jw_a);
+
+disp('Velocidad lineal obtenida mediante el Jacobiano lineal');
+V=simplify (Jv_a*Qp');
+pretty(V);
+
+disp('Velocidad angular obtenida mediante el Jacobiano angular');
+W=simplify (Jw_a*Qp');
+pretty(W);
+
+```
+---
 
 
 <img width="754" height="885" alt="image" src="https://github.com/user-attachments/assets/7a3434ee-6fde-455c-84ef-98fa6ab8cb15" />
